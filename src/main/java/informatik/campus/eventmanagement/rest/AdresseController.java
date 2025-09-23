@@ -4,6 +4,7 @@ import informatik.campus.eventmanagement.db.adresse.Adresse;
 import informatik.campus.eventmanagement.db.adresse.AdresseRepository;
 import informatik.campus.eventmanagement.db.benutzer.Benutzer;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -35,5 +36,10 @@ public class AdresseController {
     @DeleteMapping
     public void delete(@RequestBody Adresse adresse) {
         adresseRepository.delete(adresse);
+    }
+
+    @DeleteMapping("/{id}")
+    public void deleteById(@PathVariable long id) {
+        adresseRepository.delete(adresseRepository.findAdresseById(id));
     }
 }
