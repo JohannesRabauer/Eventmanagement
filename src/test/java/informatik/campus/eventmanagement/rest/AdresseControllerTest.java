@@ -6,7 +6,6 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMockMvc;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.http.MediaType;
-import org.springframework.test.context.ContextConfiguration;
 import org.springframework.test.context.TestPropertySource;
 import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.test.web.servlet.MvcResult;
@@ -43,10 +42,10 @@ class AdresseControllerTest {
         assertEquals(200, status);
         JSONObject json = new JSONObject(mvcResult.getResponse().getContentAsString());
 
-        assertEquals(json.get("strasse"),"teststrasse2");
-        assertEquals(json.get("hausnummer"),"22");
-        assertEquals(json.get("plz"),"2");
-        assertEquals(json.get("ort"),"testort2");
+        assertEquals("teststrasse2", json.get("strasse"));
+        assertEquals("22", json.get("hausnummer"));
+        assertEquals("2", json.get("plz"));
+        assertEquals("testort2", json.get("ort"));
     }
     @Test
     void update() throws Exception {
