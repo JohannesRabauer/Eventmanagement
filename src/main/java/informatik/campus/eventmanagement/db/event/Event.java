@@ -13,8 +13,8 @@ import java.util.Set;
 @Inheritance(strategy = InheritanceType.JOINED)
 public abstract class Event {
     @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
-    protected long id;
+    @GeneratedValue(strategy=GenerationType.IDENTITY)
+    protected int id;
     protected String titel;
     protected LocalDateTime datum;
     protected String ort;

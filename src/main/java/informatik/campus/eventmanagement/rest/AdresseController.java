@@ -20,11 +20,6 @@ public class AdresseController {
     public List<Adresse> findAll() {
         return adresseRepository.findAll();
     }
-
-    @PostMapping("/new")
-    public Adresse save(@RequestBody Adresse adresse) {
-        return adresseRepository.save(adresse);
-    }
     @GetMapping("/{id}")
     public Adresse findById(@PathVariable long id) {
         return adresseRepository.findAdresseById(id);
@@ -36,6 +31,15 @@ public class AdresseController {
     @DeleteMapping
     public void delete(@RequestBody Adresse adresse) {
         adresseRepository.delete(adresse);
+    }
+    @PutMapping("/{id}")
+    public void update(@PathVariable long id, @RequestBody Adresse adresse) {
+        Adresse adresseNeu = adresseRepository.findAdresseById(id);
+        adresseNeu.setHausnummer(adresse.getHausnummer());
+        adresseNeu.setOrt(adresse.getOrt());
+        adresseNeu.setPlz(adresse.getPlz());
+        adresseNeu.setStrasse(adresse.getStrasse());
+        adresseRepository.save(adresseNeu);
     }
 
     @DeleteMapping("/{id}")

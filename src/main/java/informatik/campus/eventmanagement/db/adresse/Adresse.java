@@ -7,8 +7,8 @@ import java.util.Objects;
 @Entity
 public class Adresse {
     @Id
-    @GeneratedValue(strategy = GenerationType.AUTO)
-    private Long id;
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private int id;
     private String strasse;
     private String hausnummer;
     private String plz;
